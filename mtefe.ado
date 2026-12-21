@@ -622,7 +622,7 @@ cap program drop mtefe myivparse IsStop
 			mat `fgammaZmean'=e(b)
 			gen double `xweightsmprte1'=`fgammaZ'/`fgammaZmean'[1,1]
 
-			if "`link'"=="logit" mata: `fv'=exp(invlogit(st_matrix("`support'"))):/((J(`=rowsof(`support')',1,1)+exp(invlogit(st_matrix("`support'")))):^2)
+			if "`link'"=="logit" mata: `fv'=st_matrix("`support'"):*(1:-st_matrix("`support'"))
 			else if "`link'"=="probit" mata: `fv'=normalden(invnormal(st_matrix("`support'")))
 			else mata: `fv'=st_matrix("`support'")
 
